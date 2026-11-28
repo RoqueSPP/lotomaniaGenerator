@@ -115,18 +115,45 @@ select{padding:9px 8px;border:1px solid var(--line);border-radius:10px;backgroun
 .sizerow label{font-size:.95rem}
 .sizerow .sub{font-size:.85rem}
 @media(max-width:700px){main{padding-top:72px}}
+
+body.vconf .gen{display:none!important}
+.conf{grid-column:1/-1}
+#cConc{width:96px}
+.conf textarea{width:100%;margin-top:8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.92rem;resize:vertical}
+.conf details{margin:10px 0 4px}
+.conf summary{cursor:pointer;color:var(--mute);font-size:.92rem}
+.cres{display:grid;gap:26px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.cres{grid-template-columns:minmax(0,320px) minmax(0,1fr)}.cleft{position:sticky;top:12px;align-self:start}}
+.ch{font-size:1.15rem}
+.cdate{font-size:.88rem;color:var(--mute);margin-top:2px}
+.cres h3{font-size:.98rem;color:var(--fx);margin:16px 0 10px}
+.balls{display:grid;grid-template-columns:repeat(7,36px);gap:7px;justify-content:start}
+.cb{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--mute);color:var(--mute);display:grid;place-items:center;font-family:inherit;font-weight:700;font-size:.85rem;line-height:1;font-variant-numeric:tabular-nums}
+.cb.on{background:var(--or);border-color:var(--or);color:var(--or-ink)}
+.cgame{border-top:1px solid var(--line);padding:16px 0}
+.cgame:first-child{border-top:0;padding-top:0}
+.cgame .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;font-weight:700}
+.cgame h3{margin-top:8px}
+.cgame .acc{margin-top:14px;font-size:.98rem;color:var(--mute)}
+.cgame .acc b{color:var(--ink)}
+:root[data-theme="dark"] #confCard[data-game="megasena"]{--or:#2fb67c;--or-ink:#04140d}
+:root[data-theme="dark"] #confCard[data-game="lotofacil"]{--or:#c35ac8;--or-ink:#1a0619}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="dd" id="tabs"></div>
-<h1 id="ttl">Gerador de jogos da Lotomania</h1>
-<p class="sub" id="desc"></p>
+<div><div class="seg" id="views" role="group" aria-label="Seção">
+<button type="button" id="vGen" aria-pressed="true">Gerador</button>
+<button type="button" id="vConf" aria-pressed="false">Conferir apostas</button>
+</div></div>
+<div class="dd gen" id="tabs"></div>
+<h1 class="gen" id="ttl">Gerador de jogos da Lotomania</h1>
+<p class="sub gen" id="desc"></p>
 </header>
 
-<section class="card ticket" aria-label="Volante">
+<section class="card ticket gen" aria-label="Volante">
 <div class="seg" role="group" aria-label="Modo de marcação">
 <button id="mSel" aria-pressed="true">Marcar números</button>
 <button id="mFix" aria-pressed="false">Marcar fixos</button>
@@ -144,11 +171,11 @@ select{padding:9px 8px;border:1px solid var(--line);border-radius:10px;backgroun
 <button class="btn" id="bTop">Mais sorteados</button>
 </div>
 </section>
-<button class="btn-extensao"
+<button class="btn-extensao gen"
   onclick="window.open('https://www.mediafire.com/file/r29j6xk0pkl8heo/preenchedor-lotomania.zip/file', '_blank', 'noopener,noreferrer')">
   ⬇ Extensão do Chrome para preenchimento
 </button>
-<section class="card" aria-label="Jogos">
+<section class="card gen" aria-label="Jogos">
 <h2>Seus jogos</h2>
 <div class="row">
 <button class="btn pri" id="bSave" disabled>Salvar jogo</button>
@@ -163,7 +190,7 @@ select{padding:9px 8px;border:1px solid var(--line);border-radius:10px;backgroun
 <button class="btn" id="bClrG">Apagar jogos</button>
 </div>
 </section>
-<section class="card res" id="resCard" aria-label="Resultados dos jogos" hidden>
+<section class="card res gen" id="resCard" aria-label="Resultados dos jogos" hidden>
 <h2 id="resTitle">Resultados</h2>
 <div class="row"><label for="conc">Concurso</label><input type="number" id="conc" min="1" inputmode="numeric" placeholder="último"><button class="btn pri" id="bConf">Conferir</button><button class="btn" id="bResX">Fechar</button></div>
 <p class="sub" id="resInfo"></p>
@@ -171,13 +198,33 @@ select{padding:9px 8px;border:1px solid var(--line);border-radius:10px;backgroun
 <div class="drawn" id="drawn" aria-label="Dezenas sorteadas"></div>
 <div class="games" id="resGames"></div>
 </section>
-<section class="card top" id="topCard" aria-label="Dezenas mais sorteadas" hidden>
+<section class="card top gen" id="topCard" aria-label="Dezenas mais sorteadas" hidden>
 <h2 id="topTitle">Mais sorteados</h2>
 <div class="row"><label for="tGame">Modalidade</label><select id="tGame"></select><label for="tFrom">Do concurso</label><input type="number" id="tFrom" min="1" inputmode="numeric"><label for="tTo">ao concurso</label><input type="number" id="tTo" min="1" inputmode="numeric"><button class="btn pri" id="bTopGo">Aplicar</button><button class="btn" id="bTopX">Fechar</button></div>
 <div class="row" id="topUseRow" hidden><button class="btn pri" id="bTopUse">Completar jogo com os mais sorteados</button><button class="btn" id="bTopW">Sortear com peso nos mais sorteados</button><span class="sub" id="topUseHint"></span></div>
 <p class="sub" id="topInfo"></p>
 <div class="warn" id="topWarn" hidden></div>
 <div id="topGrid"></div>
+</section>
+<section class="card ticket conf" id="confCard" aria-label="Conferir apostas" hidden>
+<h2>Conferir apostas</h2>
+<div class="row"><label for="cGame">Modalidade</label><select id="cGame"></select><label for="cConc">Concurso</label><input type="number" id="cConc" min="1" inputmode="numeric" placeholder="último"><button class="btn pri" id="bCConf">Conferir</button></div>
+<details><summary>Conferir outros números (colar apostas)</summary>
+<textarea id="cText" rows="4" placeholder="Uma aposta por linha, por exemplo:&#10;02 03 04 06 08 09 10 11 13 17 ..."></textarea>
+<p class="sub" style="margin-top:6px">Se este campo tiver apostas, elas são conferidas no lugar dos jogos salvos no Gerador. Deixe vazio para conferir os jogos salvos.</p>
+</details>
+<p class="sub" id="cInfo" style="margin-top:10px"></p>
+<div class="warn" id="cWarn" hidden></div>
+<div class="cres" id="cRes" hidden>
+<div class="cleft">
+<div class="ch">Concurso: <b id="cNum"></b></div>
+<div class="cdate" id="cDate"></div>
+<h3>Números sorteados</h3>
+<div class="balls" id="cDrawn"></div>
+<p class="sub" id="cExtra" style="margin-top:12px"></p>
+</div>
+<div class="cright" id="cGames"></div>
+</div>
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -492,6 +539,82 @@ $("tGame").onchange=function(){showTop($("tGame").value)};
 $("bTopGo").onclick=paintTop;
 $("tFrom").onkeydown=$("tTo").onkeydown=function(e){if(e.key==="Enter")paintTop()};
 $("bTopX").onclick=function(){TQ++;$("topCard").hidden=true;$("bTopGo").disabled=false};
+
+
+var CQ=0;
+var FX={sena:6,quina:5,quadra:4,terno:3};
+ORDER.forEach(function(id){var o=document.createElement("option");o.value=id;o.textContent=GAMES[id].name;$("cGame").appendChild(o)});
+function savedGames(id){
+if(id===gid)return S.games;
+try{var r=localStorage.getItem(GAMES[id].key);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.games))return d.games}}catch(e){}
+return []}
+function manualGames(id){
+var g=GAMES[id],out=[];
+$("cText").value.split(/\n/).forEach(function(l){
+var i=l.indexOf(":");if(i>-1)l=l.slice(i+1);
+var seen={},arr=[];
+(l.match(/\d+/g)||[]).forEach(function(x){var n=parseInt(x,10);if(n>=g.first&&n<g.first+g.total&&!seen[n]){seen[n]=1;arr.push(n)}});
+if(arr.length)out.push(arr.sort(function(a,b){return a-b}))});
+return out}
+function ball(n,on){var s=document.createElement("span");s.className="cb"+(on?" on":"");s.textContent=pad(n);s.setAttribute("aria-label",pad(n)+(on?", acerto":""));return s}
+function confRun(){
+var id=$("cGame").value,api=GAMES[id].api,num=parseInt($("cConc").value,10),q=++CQ,latest=!(num>0);
+$("confCard").setAttribute("data-game",id);
+var man=manualGames(id),isMan=man.length>0,list=isMan?man:savedGames(id).slice();
+$("cInfo").textContent="Buscando resultado…";$("cWarn").hidden=true;$("cRes").hidden=true;$("bCConf").disabled=true;
+var p=latest?getJSON(BASE+api+"/_ultimo.json").then(function(d){return fwd(api,d,0)}):getJSON(BASE+api+"/"+num+".json");
+p.then(function(d){if(q!==CQ)return;d.__latest=latest;confPaint(id,d,list,isMan)},function(){if(q!==CQ)return;$("cInfo").textContent=latest?"Não foi possível buscar o resultado. Verifique a conexão e tente de novo.":"Concurso "+num+" não encontrado na API.";toast("Falha ao buscar o resultado.")}).then(function(){if(q===CQ)$("bCConf").disabled=false})}
+function confPaint(id,d,list,isMan){
+var g=GAMES[id],drawn=(d.listaDezenas||[]).map(Number).sort(function(a,b){return a-b}),set={};
+drawn.forEach(function(n){set[n]=1});
+var pr={};
+if(id!=="maismilionaria")(d.listaRateioPremio||[]).forEach(function(f){
+var t=String(f.descricaoFaixa||""),j=parseInt(t,10);
+if(!isFinite(j)){var k=t.toLowerCase().replace(/[^a-z]/g,"");if(FX[k]!==undefined)j=FX[k]}
+if(isFinite(j))pr[j]=f.valorPremio||0});
+var m=MSIZE[id],best=0,nWin=0,total=0;
+var rows=list.map(function(arr){
+var h=arr.filter(function(n){return set[n]}).length,k=arr.length,wins=0,val=0;
+Object.keys(pr).forEach(function(j){j=+j;var c=comb(h,j)*comb(k-h,m-j);if(c){wins+=c;val+=c*pr[j]}});
+if(h>best)best=h;if(wins)nWin++;total+=val;
+return {g:arr,h:h,wins:wins,val:val}});
+$("cNum").textContent=d.numero;
+$("cDate").textContent=d.dataApuracao?"Sorteio em "+d.dataApuracao+" · "+g.name:g.name;
+var dr=$("cDrawn");dr.innerHTML="";drawn.forEach(function(n){dr.appendChild(ball(n,true))});
+$("cExtra").textContent=id==="maismilionaria"?"Trevos sorteados: "+((d.trevosSorteados||[]).join(" e ")||"—")+". A premiação depende dos trevos e não é calculada aqui; confira no site da Caixa.":"";
+var dt=parseBR(d.dataApuracao),days=dt?Math.floor((Date.now()-dt.getTime())/864e5):0,w=$("cWarn");
+if(d.__latest&&days>14){w.textContent="Este é o resultado mais recente disponível na API gratuita, mas é de "+days+" dias atrás. A base pode estar desatualizada; confira também no site da Caixa.";w.hidden=false}else w.hidden=true;
+var box=$("cGames");box.innerHTML="";
+if(!rows.length){
+$("cInfo").textContent="Nenhuma aposta para conferir em "+g.name+". Salve jogos no Gerador ou cole apostas acima.";
+var e=document.createElement("p");e.className="empty";e.textContent="Nenhum jogo salvo de "+g.name+".";box.appendChild(e);
+}else{
+$("cInfo").textContent=(isMan?"Apostas coladas":"Jogos salvos")+": "+rows.length+" · melhor jogo com "+best+" acerto"+(best===1?"":"s")+" · "+nWin+" jogo"+(nWin===1?"":"s")+" premiado"+(nWin===1?"":"s")+(total?" · total "+money(total):"")+(total?". Valores do rateio do concurso, por aposta ganhadora.":".");
+rows.forEach(function(r,idx){
+var c=document.createElement("div");c.className="cgame";
+var h=document.createElement("div");h.className="gh";
+var t=document.createElement("span");t.textContent=(isMan?"Aposta ":"Jogo ")+(idx+1);
+h.appendChild(t);
+if(r.wins){var b=document.createElement("span");b.className="badge win";b.textContent=r.val?money(r.val):"faixa premiada";h.appendChild(b)}
+var h3=document.createElement("h3");h3.textContent="Seus números";
+var gr=document.createElement("div");gr.className="balls";
+r.g.forEach(function(n){gr.appendChild(ball(n,!!set[n]))});
+var a=document.createElement("div");a.className="acc";
+a.innerHTML="Acertos: <b></b>";a.firstElementChild.textContent=r.h+(r.h===1?" número":" números");
+c.appendChild(h);c.appendChild(h3);c.appendChild(gr);c.appendChild(a);box.appendChild(c)})}
+$("cRes").hidden=false}
+function setView(v){
+var on=v==="conf";
+document.body.classList.toggle("vconf",on);
+$("vGen").setAttribute("aria-pressed",on?"false":"true");$("vConf").setAttribute("aria-pressed",on?"true":"false");
+$("confCard").hidden=!on;
+if(on){ddOpen(false);$("cGame").value=gid;$("cConc").value="";confRun()}else{CQ++;$("bCConf").disabled=false}
+window.scrollTo(0,0)}
+$("vGen").onclick=function(){setView("gen")};
+$("vConf").onclick=function(){setView("conf")};
+$("bCConf").onclick=confRun;
+$("cGame").onchange=function(){$("cConc").value="";confRun()};
+$("cConc").onkeydown=function(e){if(e.key==="Enter")confRun()};
 
 var start="lotomania";try{var a=localStorage.getItem(ACTIVE);if(a&&GAMES[a])start=a}catch(e){}
 setGame(start,true);
