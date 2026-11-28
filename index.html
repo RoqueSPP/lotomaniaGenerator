@@ -187,6 +187,7 @@ body.vconf .gen{display:none!important}
 <div class="row" style="margin-top:12px">
 <button class="btn" id="bRes" disabled>Ver resultados</button>
 <button class="btn" id="bCopyAll">Copiar todos</button>
+<button class="btn" id="bSaveFile">Salvar em arquivo</button>
 <button class="btn" id="bClrG">Apagar jogos</button>
 </div>
 </section>
@@ -208,7 +209,7 @@ body.vconf .gen{display:none!important}
 </section>
 <section class="card ticket conf" id="confCard" aria-label="Conferir apostas" hidden>
 <h2>Conferir apostas</h2>
-<div class="row"><label for="cGame">Modalidade</label><select id="cGame"></select><label for="cConc">Concurso</label><input type="number" id="cConc" min="1" inputmode="numeric" placeholder="último"><button class="btn pri" id="bCConf">Conferir</button></div>
+<div class="row"><label for="cGame">Modalidade</label><select id="cGame"></select><label for="cConc">Concurso</label><input type="number" id="cConc" min="1" inputmode="numeric" placeholder="último"><button class="btn pri" id="bCConf">Conferir</button><button class="btn" id="bLoad">Carregar jogos de arquivo</button><input type="file" id="fLoad" accept=".txt,text/plain" hidden></div>
 <details><summary>Conferir outros números (colar apostas)</summary>
 <textarea id="cText" rows="4" placeholder="Uma aposta por linha, por exemplo:&#10;02 03 04 06 08 09 10 11 13 17 ..."></textarea>
 <p class="sub" style="margin-top:6px">Se este campo tiver apostas, elas são conferidas no lugar dos jogos salvos no Gerador. Deixe vazio para conferir os jogos salvos.</p>
@@ -337,7 +338,7 @@ var p=document.createElement("div");p.className="nums";
 g.forEach(function(n,k){if(k)p.appendChild(document.createTextNode(" "));if(has(S.fix,n)){var m=document.createElement("mark");m.textContent=pad(n);p.appendChild(m)}else p.appendChild(document.createTextNode(pad(n)))});
 d.appendChild(h);d.appendChild(p);box.appendChild(d)});
 $("empty").style.display=S.games.length?"none":"block";
-$("bCopyAll").disabled=$("bClrG").disabled=$("bRes").disabled=!S.games.length;if(RD)paintRes()}
+$("bCopyAll").disabled=$("bClrG").disabled=$("bRes").disabled=$("bSaveFile").disabled=!S.games.length;if(RD)paintRes()}
 
 function copy(txt,msg){
 function ok(){toast(msg)}
@@ -616,6 +617,33 @@ $("bCConf").onclick=confRun;
 $("cGame").onchange=function(){$("cConc").value="";confRun()};
 $("cConc").onkeydown=function(e){if(e.key==="Enter")confRun()};
 
+
+$("bSaveFile").onclick=function(){
+if(!S.games.length){toast("Nenhum jogo para salvar.");return}
+var txt=G.name+"\n"+S.games.map(function(g,i){return "Jogo "+(i+1)+": "+fmt(g)}).join("\n")+"\n";
+var d=new Date(),ds=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));
+a.download=G.api+"-jogos-"+ds+".txt";document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+toast(S.games.length+(S.games.length>1?" jogos salvos":" jogo salvo")+" em arquivo.")};
+function gameFromText(t){
+var first=(t.split(/\n/).filter(function(l){return l.trim()})[0]||"").toLowerCase().replace(/[^a-zà-ú+]/g,"");
+var hit=null;ORDER.forEach(function(id){var n=GAMES[id].name.toLowerCase().replace(/[^a-zà-ú+]/g,"");if(first===n||(id==="maismilionaria"&&first==="maismilionária"))hit=id});
+return hit}
+$("bLoad").onclick=function(){$("fLoad").value="";$("fLoad").click()};
+$("fLoad").onchange=function(){
+var f=this.files&&this.files[0];if(!f)return;
+var r=new FileReader();
+r.onload=function(){
+var t=String(r.result||""),id=gameFromText(t);
+if(id)$("cGame").value=id;
+$("cText").value=t;$("cText").closest("details").open=true;
+var n=manualGames($("cGame").value).length;
+if(!n){$("cText").value="";toast("Nenhum jogo válido encontrado no arquivo.");return}
+$("cConc").value="";confRun();
+toast(n+(n>1?" jogos carregados":" jogo carregado")+" do arquivo.")};
+r.onerror=function(){toast("Não foi possível ler o arquivo.")};
+r.readAsText(f)};
 var start="lotomania";try{var a=localStorage.getItem(ACTIVE);if(a&&GAMES[a])start=a}catch(e){}
 setGame(start,true);
 })();
